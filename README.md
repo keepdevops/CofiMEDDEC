@@ -1,8 +1,20 @@
-# MEDDICC deal coach
+# MEDDEC: MEDDICC deal coach
 
-A local website where an AI agent interviews you about a deal, scores the seven MEDDICC elements, and lists each gap with a fix and a question to ask the customer.
+A local website where an AI agent interviews you about a deal, scores it with the framework you pick (MEDDICC plus Paper Process, BANT, CHAMP or SPICED), and lists each gap with a fix and a question to ask the customer.
+
+## Requirements
+
+- Node 24 or newer
+- One of: an Anthropic API key, or [llama.cpp](https://github.com/ggml-org/llama.cpp) with a GGUF model
 
 ## Run
+
+```bash
+git clone https://github.com/keepdevops/MEDDEC.git
+cd MEDDEC
+```
+
+One command installs what is missing and starts the site: `scripts/cari_start.sh` (Claude) or `scripts/cari_start.sh local` (also starts the model server). `scripts/cari_start.sh --help` walks through each setup and startup error. Or by hand:
 
 ```bash
 npm install
@@ -27,6 +39,17 @@ CARI_PROVIDER=local npm start
 
 Then open http://127.0.0.1:4317.
 
+## Frameworks
+
+Pick one when you add a deal. It cannot be changed later, and deals saved before this choice existed are MEDDICC. The score, gaps and interview follow the deal's framework. Each framework besides MEDDICC is one file in `COMPUTE/frameworks/`, holding its questions, gap advice and scripts.
+
+| Framework | Elements | A deal counts in the funnel when the customer has confirmed |
+|---|---|---|
+| MEDDICC | Metrics, Economic Buyer, Decision Criteria, Decision Process, Paper Process, Pain, Champion, Competition | the Economic Buyer and the Champion |
+| BANT | Budget, Authority, Need, Timeline | that money is set aside, and the decision maker |
+| CHAMP | Challenges, Authority, Money, Prioritization | the challenge and the decision maker |
+| SPICED | Situation, Pain, Impact, Critical Event, Decision | the pain and who decides |
+
 ## Settings
 
 | Variable | Default |
@@ -39,7 +62,9 @@ Then open http://127.0.0.1:4317.
 
 ## Scoring
 
-Each element has four criteria. A criterion is 0 (unknown), 1 (your belief) or 2 (customer evidence). Element score is the share of 8 points earned, and the deal score is the average of the seven. Below 40 is red, 40 to 74 amber, 75 and up green.
+MEDDICC has four criteria in each element; the others have two. A criterion is 0 (unknown), 1 (your belief) or 2 (customer evidence). Element score is the share of its possible points earned, and the deal score is the average of the elements. Below 40 is red, 40 to 74 amber, 75 and up green.
+
+Some criteria need something to have happened, such as a meeting held or paperwork sent. There, a quote of your own plan ("I will…", "we plan to…") earns nothing.
 
 A grade counts only when the model quotes words that appear in your answer. The page says when a grade was dropped for this reason.
 
@@ -47,13 +72,29 @@ Local model quality matters. In a single trial on this Mac, Phi-4 14B graded a s
 
 Edit questions in `COMPUTE/cari_rubric.ts` and fixes in `COMPUTE/cari_playbook.ts`.
 
+## Help
+
+Open **Help** at the bottom of the page for the scoring rules and a call script for every criterion of every framework: what to ask, what counts as evidence, and what to try if the customer dodges. MEDDICC scripts are in `COMPUTE/cari_scenarios.ts`.
+
+## Funnel maths
+
+At the bottom of the page, enter your monthly quota, average deal size and win rate. The quarter quota is three months. Deals to close is that quota divided by the deal size, rounded up. Deals needed in the funnel is that number divided by the win rate, rounded up again.
+
+Under the result, the page counts your saved deals that qualify under their own framework (see Frameworks). The funnel quiz gives you a problem and checks your answer.
+
+When the paperwork is signed, enter the deal value and press Mark closed. Money closed in the current calendar quarter comes off the quota before the funnel is worked out, and closed deals leave the qualified count. Reopen undoes it.
+
 ## Layout
 
 | Folder | Holds |
 |---|---|
 | `UX/` | The page |
 | `COMPUTE/` | Scoring, the agent, the server |
+| `COMPUTE/frameworks/` | One file each for BANT, CHAMP and SPICED |
 | `DATA/` | SQLite |
+| `scripts/` | Startup script and its help text |
+| `TESTS/` | Tests (`node --test`) |
+| `docs/` | Design notes and plans |
 
 ## Check
 

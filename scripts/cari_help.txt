@@ -1,0 +1,50 @@
+Usage: scripts/cari_start.sh [claude|local]
+       scripts/cari_start.sh --help
+
+Starts the MEDDICC deal coach on this Mac. Ctrl-C stops it.
+Open http://127.0.0.1:4317, or the port in CARI_PORT if you set it.
+With no argument it uses CARI_PROVIDER, or claude.
+
+SCENARIOS
+
+1. Use Claude (answers are sent to Anthropic)
+     export ANTHROPIC_API_KEY=your-key
+     scripts/cari_start.sh
+
+2. Keep answers on this Mac with a local model
+     scripts/cari_start.sh local
+   The model server is started for you and stopped when you quit.
+
+3. A local model server is already running
+     scripts/cari_start.sh local
+   It prints "Using the model server already running at <url>" and leaves
+   that server running when you quit.
+
+4. "Set ANTHROPIC_API_KEY, or run: scripts/cari_start.sh local"
+   Export the key, or use the local model (scenario 2).
+
+5. "llama-server not found at <path>"  or  "Model not found at <path>"
+     CARI_LLAMA_BIN=/path/to/llama-server \
+     CARI_LLAMA_MODEL=/path/to/model.gguf scripts/cari_start.sh local
+
+6. "No model server at <url>, and only a local one can be started here"
+   CARI_LOCAL_URL points at another machine. Start the server there, or unset
+   the variable to start one on this Mac.
+
+7. "Model server did not become ready after <n>s"
+   Read the log lines printed above the message. For a slow load, wait longer:
+     CARI_LLAMA_WAIT=600 scripts/cari_start.sh local
+
+8. "Node is not installed" or "Node 24 or newer is required"
+   Install Node 24 or newer, then run the script again.
+
+VARIABLES
+
+  CARI_PROVIDER      claude or local (default claude)
+  CARI_CLAUDE_MODEL  Claude model name
+  CARI_LOCAL_URL     model server (default http://127.0.0.1:8080)
+  CARI_LLAMA_BIN     path to llama-server
+  CARI_LLAMA_MODEL   path to the model file
+  CARI_LLAMA_WAIT    seconds to wait for the model (default 180)
+  CARI_PORT          web page port (default 4317)
+  CARI_DB            database file (default DATA/store/cari_meddic.db)

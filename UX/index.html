@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MEDDICC deal coach</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/cari_tokens.css">
+  <link rel="stylesheet" href="/cari_styles.css">
+</head>
+<body>
+  <header>
+    <h1>MEDDICC deal coach</h1>
+    <select id="cari-deals" aria-label="Deal"></select>
+    <form id="cari-new">
+      <input id="cari-name" aria-label="New deal name" placeholder="New deal name" maxlength="120" required>
+      <select id="cari-framework" aria-label="Framework for the new deal">
+        <option value="meddicc">MEDDICC</option>
+        <option value="bant">BANT</option>
+        <option value="champ">CHAMP</option>
+        <option value="spiced">SPICED</option>
+      </select>
+      <button type="submit">Add deal</button>
+    </form>
+    <span id="cari-provider" class="muted"></span>
+  </header>
+  <main>
+    <p id="cari-status" role="status" aria-live="polite"></p>
+    <p id="cari-empty" class="card" hidden>Add a deal to start the interview.</p>
+    <div id="cari-deal" hidden>
+      <div class="grid">
+        <section class="card" id="cari-scorecard" aria-label="Scorecard"></section>
+        <section class="card">
+          <p id="cari-topic" class="muted"></p>
+          <p id="cari-question" class="question"></p>
+          <form id="cari-answer-form">
+            <textarea id="cari-answer" rows="6" maxlength="4000" aria-label="Your answer" placeholder="Who said what? Customer evidence scores higher than your own view."></textarea>
+            <button type="submit" class="primary">Submit answer</button>
+            <button type="button" id="cari-skip">Don't know</button>
+          </form>
+        </section>
+      </div>
+      <section class="card" id="cari-close" aria-label="Close the deal"></section>
+      <section class="card" id="cari-gaps" aria-label="Gaps and fixes"></section>
+    </div>
+    <section class="card" aria-labelledby="cari-funnel-title">
+      <h2 id="cari-funnel-title">Funnel needed for the quarter</h2>
+      <form id="cari-funnel-form" novalidate>
+        <label>Monthly quota ($)<input id="cari-quota" type="number" min="1" step="1"></label>
+        <label>Average deal size ($)<input id="cari-size" type="number" min="1" step="1"></label>
+        <label>Win rate (%)<input id="cari-rate" type="number" min="1" max="100" step="1"></label>
+        <button type="submit">Work it out</button>
+      </form>
+      <div id="cari-funnel-result" aria-live="polite"></div>
+    </section>
+    <section class="card" aria-labelledby="cari-quiz-title">
+      <h2 id="cari-quiz-title">Funnel quiz</h2>
+      <p class="muted">Round up the deals to close first, then round up the funnel.</p>
+      <p id="cari-quiz-problem" class="question"></p>
+      <form id="cari-quiz-form" novalidate hidden>
+        <label>Deals needed in the funnel<input id="cari-quiz-answer" type="number" min="0" step="1"></label>
+        <button type="submit">Check</button>
+      </form>
+      <div id="cari-quiz-result" aria-live="polite"></div>
+      <button type="button" id="cari-quiz-new">New problem</button>
+    </section>
+    <details id="cari-help" class="card">
+      <summary>Help: scoring and call scripts</summary>
+      <p>Each criterion scores 0 (unknown), 1 (your belief) or 2 (customer evidence).</p>
+      <p>Where something must already have happened, such as a meeting or paperwork, your plan earns nothing.</p>
+      <p>Funnel: divide the quarter quota by the deal size and round up, then divide by the win rate as a decimal (25% is 0.25) and round up.</p>
+      <p id="cari-help-status" role="status"></p>
+      <div id="cari-help-body"></div>
+    </details>
+  </main>
+  <script type="module" src="/cari_app.js"></script>
+</body>
+</html>
