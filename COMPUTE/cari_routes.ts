@@ -9,7 +9,7 @@ import { CloseSchema, localDate, signedInQuarter } from './cari_close.ts'
 import { findGaps } from './cari_gaps.ts'
 import { helpContent } from './cari_help.ts'
 import { nextQuestion, questionFor } from './cari_interview.ts'
-import { applyTurn, quoteFound, isOwnPlan } from './cari_agent.ts'
+import { turnChanges, quoteFound, isOwnPlan } from './cari_agent.ts'
 import { AnswerSchema, DealIdSchema, NewDealSchema, ReaskSchema } from './cari_schema.ts'
 import { HttpError, assertLocal, readJson, send, sendFile } from './cari_http.ts'
 import { logger } from './cari_log.ts'
@@ -73,10 +73,7 @@ export function createHandler(deals: Deals, provider: Provider, now = () => new 
             : 'Check that llama-server is running'
         throw new HttpError(502, `The ${provider.name} model call failed: ${error.message.replace(/\.$/, '')}. ${hint}`)
       })
-    const grades = applyTurn(deals.state(deal.id).grades, criterion.id, body.answer, result)
-    const quotes = Object.fromEntries(
-      result.grades.filter(g => quoteFound(g.quote, body.answer)).map(g => [g.id, g.quote])
-    )
+    const { grades, quotes } = turnChanges(deals.state(deal.id).grades, criterion.id, body.answer, result)
     deals.saveTurn(deal.id, {
       criterionId: criterion.id, answer: body.answer, skipped: false,
       followUp: result.followUp, customerQuestions: result.customerQuestions.slice(0, 3), grades, quotes

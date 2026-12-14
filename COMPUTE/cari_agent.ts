@@ -37,3 +37,17 @@ export function applyTurn(current: Grades, targetId: string, answer: string, res
   }
   return next
 }
+
+// Only what this answer set is saved, so earlier quotes stay with the grades they earned.
+export function turnChanges(current: Grades, targetId: string, answer: string, result: TurnResult) {
+  const next = applyTurn(current, targetId, answer, result)
+  const grades: Grades = {}
+  const quotes: Record<string, string> = {}
+  for (const { id } of criteriaOf(criterionById(targetId)!.element)) {
+    const grade = result.grades.find(g => g.id === id)
+    if (!grade || !(id === targetId || (next[id] ?? 0) > (current[id] ?? 0))) continue
+    grades[id] = next[id]
+    quotes[id] = next[id] > 0 ? grade.quote : ''
+  }
+  return { grades, quotes }
+}
