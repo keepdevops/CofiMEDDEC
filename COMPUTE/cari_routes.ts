@@ -7,6 +7,7 @@ import { QuizSchema, checkAnswer, makeProblem } from './cari_quiz.ts'
 import { countQualified } from './cari_qualify.ts'
 import { CloseSchema, localDate, signedInQuarter } from './cari_close.ts'
 import { findGaps } from './cari_gaps.ts'
+import { findEvidence } from './cari_evidence.ts'
 import { helpContent } from './cari_help.ts'
 import { nextQuestion, questionFor } from './cari_interview.ts'
 import { turnChanges, quoteFound, isOwnPlan } from './cari_agent.ts'
@@ -33,6 +34,7 @@ export function createHandler(deals: Deals, provider: Provider, now = () => new 
       provider: provider.name,
       score: scoreDeal(state.grades, framework),
       gaps: findGaps(state.grades, state.tailored, framework),
+      evidence: findEvidence(state.grades, state.quotes, framework),
       next: focus ? questionFor(criterionById(focus)!, state) : nextQuestion(state, framework)
     }
   }

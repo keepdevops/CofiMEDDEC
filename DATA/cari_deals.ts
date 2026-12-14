@@ -3,7 +3,7 @@ import { z } from 'zod'
 
 const DealRow = z.object({ id: z.number(), name: z.string(), framework: z.string() })
 export type Deal = z.infer<typeof DealRow>
-const GradeRow = z.object({ criterion_id: z.string(), level: z.literal([0, 1, 2]) })
+const GradeRow = z.object({ criterion_id: z.string(), level: z.literal([0, 1, 2]), quote: z.string() })
 const AnswerRow = z.object({
   criterion_id: z.string(),
   follow_up: z.string().nullable(),
@@ -44,12 +44,14 @@ export function createDeals(db: DatabaseSync) {
     },
     state(dealId: number) {
       const grades: Record<string, 0 | 1 | 2> = {}
+      const quotes: Record<string, string> = {}
       const attempts: Record<string, number> = {}
       const followUps: Record<string, string> = {}
       const tailored: Record<string, string[]> = {}
-      for (const raw of db.prepare('SELECT criterion_id, level FROM cari_grades WHERE deal_id = ?').all(dealId)) {
+      for (const raw of db.prepare('SELECT criterion_id, level, quote FROM cari_grades WHERE deal_id = ?').all(dealId)) {
         const row = GradeRow.parse(raw)
         grades[row.criterion_id] = row.level
+        quotes[row.criterion_id] = row.quote
       }
       for (const raw of db.prepare('SELECT * FROM cari_answers WHERE deal_id = ? ORDER BY id').all(dealId)) {
         const row = AnswerRow.parse(raw)
@@ -60,7 +62,7 @@ export function createDeals(db: DatabaseSync) {
         if (row.follow_up) followUps[row.criterion_id] = row.follow_up
         else delete followUps[row.criterion_id]
       }
-      return { grades, attempts, followUps, tailored }
+      return { grades, quotes, attempts, followUps, tailored }
     },
     saveTurn(dealId: number, turn: Turn) {
       db.exec('BEGIN')

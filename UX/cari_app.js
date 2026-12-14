@@ -5,6 +5,7 @@ import { initFunnel } from './cari_funnel.js'
 import { initQuiz } from './cari_quiz.js'
 import { renderClose } from './cari_close.js'
 import { initHelp } from './cari_help.js'
+import { renderEvidence } from './cari_evidence.js'
 
 const byId = id => document.getElementById(id)
 let current = null
@@ -45,6 +46,7 @@ function show(view) {
   renderScorecard(byId('cari-scorecard'), view.score)
   renderQuestion(view.next, view.score.elements)
   renderGaps(byId('cari-gaps'), view.gaps, reask)
+  renderEvidence(byId('cari-evidence'), view.evidence)
   renderClose(byId('cari-close'), view.closed, { close: closeDeal, reopen: reopenDeal })
 }
 

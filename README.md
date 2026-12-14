@@ -66,7 +66,7 @@ MEDDICC has four criteria in each element; the others have two. A criterion is 0
 
 Some criteria need something to have happened, such as a meeting held or paperwork sent. There, a quote of your own plan ("I will…", "we plan to…") earns nothing.
 
-A grade counts only when the model quotes words that appear in your answer. The page says when a grade was dropped for this reason.
+A grade counts only when the model quotes words that appear in your answer. The page says when a grade was dropped for this reason. Each deal lists its grades with those quotes. The app checks that a quote is in your answer, not that it supports the grade, so read them.
 
 Local model quality matters. In a single trial on this Mac, Phi-4 14B graded a sample answer correctly, while Llama 3.1 8B missed most of it.
 
