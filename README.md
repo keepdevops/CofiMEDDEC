@@ -73,6 +73,12 @@ Local model quality matters. In a single trial on this Mac, Phi-4 14B graded a s
 
 Edit questions in `COMPUTE/cari_rubric.ts` and fixes in `COMPUTE/cari_playbook.ts`.
 
+## Cold call practice
+
+In the header, switch **Mode** to **Cold call practice**. Pick a scenario, whom to call (front desk, user/champion, evaluator, or economic buyer), and a mood (busy/skeptical by default, friendly, or hostile). Start the call, type each line you would say, and End call when you are done — the prospect may also hang up. After the call you get a score out of 10, what went well, specific fixes with better lines, people reached mapped to MEDDIC roles, and MEDDIC notes. **Save into coach** creates a MEDDICC deal pre-filled from those notes; **Retry same scenario** redials with the same cast and mood.
+
+Scenarios live in `COMPUTE/coldcall/cari_cold_scenarios.ts` (add a cast of characters and shared facts there). The first full scenario is Swoogo calling Northstar Media Events; the others are lighter stubs. Prompts stay short for local phi-4 on llama-server (`CARI_PROVIDER=local`).
+
 ## Help
 
 Open **Help** at the bottom of the page for the scoring rules and a call script for every criterion of every framework: what to ask, what counts as evidence, and what to try if the customer dodges. MEDDICC scripts are in `COMPUTE/cari_scenarios.ts`.
@@ -91,6 +97,7 @@ When the paperwork is signed, enter the deal value and press Mark closed. Money 
 |---|---|
 | `UX/` | The page |
 | `COMPUTE/` | Scoring, the agent, the server |
+| `COMPUTE/coldcall/` | Cold call scenarios, prompts and sessions |
 | `COMPUTE/frameworks/` | One file each for BANT, CHAMP and SPICED |
 | `DATA/` | SQLite |
 | `scripts/` | Startup script and its help text |

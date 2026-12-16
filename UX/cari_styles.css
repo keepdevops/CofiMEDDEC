@@ -30,6 +30,25 @@ summary { cursor: pointer; font-weight: 600; }
 .gap p { margin: var(--cari-space-1) 0; }
 [hidden] { display: none !important; }
 
+.mode { display: flex; flex-direction: column; gap: var(--cari-space-1); font-size: 0.875rem; color: var(--cari-muted); }
+.cold-controls { display: flex; flex-wrap: wrap; gap: var(--cari-space-3); align-items: end; margin-top: var(--cari-space-3); }
+.cold-controls label { min-width: 12rem; flex: 1; }
+.cold-transcript {
+  max-height: 22rem;
+  overflow: auto;
+  border: var(--cari-line) solid var(--cari-border);
+  border-radius: var(--cari-radius);
+  padding: var(--cari-space-3);
+  margin: var(--cari-space-3) 0;
+  background: var(--cari-bg);
+}
+.cold-line { margin: 0 0 var(--cari-space-2); }
+.cold-line.cold-seller { color: var(--cari-text); }
+.cold-line.cold-prospect { color: var(--cari-muted); }
+.cold-meddic { display: grid; gap: var(--cari-space-2); }
+.cold-meddic-row p { margin: var(--cari-space-1) 0 0; }
+#cari-cold h3 { font-size: var(--cari-text-md); margin: var(--cari-space-3) 0 var(--cari-space-2); }
+
 @media (max-width: 48rem) {
   .grid { grid-template-columns: 1fr; }
 }

@@ -23,6 +23,22 @@ export function createClaude(model: string): Provider {
       logger.info('Claude usage', response.usage)
       if (response.stop_reason !== 'end_turn') throw new Error(`Claude stopped early: ${response.stop_reason}`)
       return TurnSchema.parse(response.parsed_output)
+    },
+    async complete(options) {
+      const system = options.messages.filter(m => m.role === 'system').map(m => m.content).join('\n\n')
+      const messages = options.messages
+        .filter(m => m.role !== 'system')
+        .map(m => ({ role: m.role as 'user' | 'assistant', content: m.content }))
+      const response = await client.messages.create({
+        model,
+        max_tokens: options.maxTokens,
+        ...(system ? { system } : {}),
+        messages: messages.length ? messages : [{ role: 'user', content: 'Continue.' }]
+      })
+      logger.info('Claude complete usage', response.usage)
+      const text = response.content.find(block => block.type === 'text')
+      if (!text || text.type !== 'text') throw new Error('Claude returned no text')
+      return text.text
     }
   }
 }

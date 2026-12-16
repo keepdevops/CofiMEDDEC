@@ -16,8 +16,23 @@ import { HttpError, assertLocal, readJson, send, sendFile } from './cari_http.ts
 import { logger } from './cari_log.ts'
 import type { Provider } from './cari_schema.ts'
 import type { Deal, Deals } from '../DATA/cari_deals.ts'
+import { COLD_SCENARIOS, publicScenario } from './coldcall/cari_cold_scenarios.ts'
+import { createColdCall } from './coldcall/cari_cold_session.ts'
+import { ColdLineSchema, ColdSaveSchema, ColdSessionSchema, ColdStartSchema } from './coldcall/cari_cold_schema.ts'
+import { saveColdCallDeal } from './coldcall/cari_cold_save.ts'
+import { COLD_MOODS } from './coldcall/cari_cold_prompt.ts'
 
 export function createHandler(deals: Deals, provider: Provider, now = () => new Date()) {
+  const cold = createColdCall(provider)
+
+  const modelFail = (error: Error) => {
+    logger.error('Model call failed', error)
+    const hint =
+      provider.name === 'claude'
+        ? 'Check ANTHROPIC_API_KEY, or restart with CARI_PROVIDER=local'
+        : 'Check that llama-server is running'
+    throw new HttpError(502, `The ${provider.name} model call failed: ${error.message.replace(/\.$/, '')}. ${hint}`)
+  }
   const findDeal = (raw: string) => {
     const deal = deals.get(DealIdSchema.parse(raw))
     if (!deal) throw new HttpError(404, 'Deal not found')
@@ -67,14 +82,7 @@ export function createHandler(deals: Deals, provider: Provider, now = () => new 
         answer: body.answer,
         grades: before.grades
       })
-      .catch(error => {
-        logger.error('Model call failed', error)
-        const hint =
-          provider.name === 'claude'
-            ? 'Check ANTHROPIC_API_KEY, or restart with CARI_PROVIDER=local'
-            : 'Check that llama-server is running'
-        throw new HttpError(502, `The ${provider.name} model call failed: ${error.message.replace(/\.$/, '')}. ${hint}`)
-      })
+      .catch((error: Error) => modelFail(error))
     const { grades, quotes } = turnChanges(deals.state(deal.id).grades, criterion.id, body.answer, result)
     deals.saveTurn(deal.id, {
       criterionId: criterion.id, answer: body.answer, skipped: false,
@@ -109,6 +117,39 @@ export function createHandler(deals: Deals, provider: Provider, now = () => new 
       return send(res, 200, checkAnswer(QuizSchema.parse(await readJson(req))))
     }
     if (req.method === 'GET' && path === '/api/help') return send(res, 200, { frameworks: FRAMEWORKS.map(helpContent) })
+    if (req.method === 'GET' && path === '/api/coldcall/scenarios') {
+      return send(res, 200, {
+        provider: provider.name,
+        moods: COLD_MOODS,
+        defaultMood: 'skeptical',
+        scenarios: COLD_SCENARIOS.map(publicScenario)
+      })
+    }
+    if (req.method === 'POST' && path === '/api/coldcall/start') {
+      const body = ColdStartSchema.parse(await readJson(req))
+      return send(res, 201, cold.start(body))
+    }
+    if (req.method === 'POST' && path === '/api/coldcall/reply') {
+      const body = ColdLineSchema.parse(await readJson(req))
+      try {
+        return send(res, 200, await cold.reply(body.sessionId, body.line))
+      } catch (error) {
+        if (error instanceof HttpError) throw error
+        return modelFail(error as Error)
+      }
+    }
+    if (req.method === 'POST' && path === '/api/coldcall/end') {
+      const body = ColdSessionSchema.parse(await readJson(req))
+      return send(res, 200, await cold.end(body.sessionId))
+    }
+    if (req.method === 'POST' && path === '/api/coldcall/save-deal') {
+      const body = ColdSaveSchema.parse(await readJson(req))
+      const dealName =
+        body.dealName?.trim() ||
+        `${body.prospectCompany} (cold call)`
+      const deal = saveColdCallDeal(deals, { dealName, meddic: body.meddic })
+      return send(res, 201, view(deal))
+    }
     const match = path.match(/^\/api\/deals(?:\/(\d+)(?:\/(answers|reask|close|reopen))?)?$/)
     if (!match) {
       if (req.method !== 'GET') throw new HttpError(404, 'Not found')

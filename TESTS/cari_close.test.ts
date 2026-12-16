@@ -13,7 +13,11 @@ const deals = createDeals(openDb(':memory:'))
 let server: Server
 let base = ''
 before(async () => {
-  const provider = { name: 'local' as const, grade: async () => { throw new Error('not used') } }
+  const provider = {
+    name: 'local' as const,
+    grade: async () => { throw new Error('not used') },
+    complete: async () => { throw new Error('not used') }
+  }
   server = createServer(createHandler(deals, provider, () => new Date(2026, 11, 13)))
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')

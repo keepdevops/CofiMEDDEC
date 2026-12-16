@@ -18,9 +18,22 @@ export type TurnInput = {
   grades: Record<string, number>
 }
 
+export type ChatMessage = {
+  role: 'system' | 'user' | 'assistant'
+  content: string
+}
+
+export type CompleteOptions = {
+  messages: ChatMessage[]
+  maxTokens: number
+  temperature?: number
+  jsonSchema?: unknown
+}
+
 export type Provider = {
   name: 'claude' | 'local'
   grade: (input: TurnInput) => Promise<TurnResult>
+  complete: (options: CompleteOptions) => Promise<string>
 }
 
 const criterionId = z.string().refine(id => criterionById(id) !== undefined, 'Unknown criterion')

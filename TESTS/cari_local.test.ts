@@ -36,6 +36,20 @@ test('local provider throws on bad model output', async () => {
   server.close()
 })
 
+test('local provider complete returns chat text for cold call', async () => {
+  const { server, url } = await fake('{"say":"Hi","hangup":false,"transferTo":null}')
+  const text = await createLocal(url).complete({
+    messages: [{ role: 'user', content: 'hello' }],
+    maxTokens: 80,
+    temperature: 0.5,
+    jsonSchema: { type: 'object' }
+  })
+  assert.match(text, /"say"/)
+  assert.equal(bodies.at(-1).max_tokens, 80)
+  assert.equal(bodies.at(-1).temperature, 0.5)
+  server.close()
+})
+
 test('local provider grades a BANT element with the BANT rubric only', async () => {
   const { server, url } = await fake(JSON.stringify({ grades: [], followUp: null, customerQuestions: [] }))
   await createLocal(url).grade({ ...input, elementId: 'bant-budget', criterionId: 'bant-budget.funds' })

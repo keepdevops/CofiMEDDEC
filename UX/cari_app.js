@@ -6,6 +6,7 @@ import { initQuiz } from './cari_quiz.js'
 import { renderClose } from './cari_close.js'
 import { initHelp } from './cari_help.js'
 import { renderEvidence } from './cari_evidence.js'
+import { initColdCall } from './cari_coldcall.js'
 
 const byId = id => document.getElementById(id)
 let current = null
@@ -129,4 +130,9 @@ byId('cari-deals').addEventListener('change', event => {
 initFunnel(run)
 initQuiz(run)
 initHelp()
+initColdCall(run, {
+  onSavedDeal: async id => {
+    await loadDeals(id)
+  }
+})
 run('Loading…', () => loadDeals())

@@ -71,8 +71,11 @@ test('scoring, gaps, interview, prompt and help stay inside one framework', () =
 
 test('the page offers every framework', () => {
   const page = readFileSync(new URL('../UX/index.html', import.meta.url), 'utf8')
-  const options = [...page.matchAll(/<option value="([a-z]+)">/g)].map(m => m[1])
+  const block = page.match(/id="cari-framework"[\s\S]*?<\/select>/)![0]
+  const options = [...block.matchAll(/<option value="([a-z]+)">/g)].map(m => m[1])
   assert.deepEqual(options, FRAMEWORKS.map(f => f.id))
+  assert.match(page, /id="cari-mode"/)
+  assert.match(page, /Cold call practice/)
 })
 
 test('an old database gains the framework column once and keeps its deals', () => {
