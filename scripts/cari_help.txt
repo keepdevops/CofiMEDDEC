@@ -1,7 +1,9 @@
 Usage: scripts/cari_start.sh [claude|local]
        scripts/cari_start.sh --help
+       scripts/cari_stop.sh [--llama|--all]
 
-Starts the MEDDICC deal coach on this Mac. Ctrl-C stops it.
+Starts the MEDDICC deal coach on this Mac. Ctrl-C stops it, or run
+scripts/cari_stop.sh from another terminal to shut down and clear PID files.
 Open http://127.0.0.1:4317, or the port in CARI_PORT if you set it.
 With no argument it uses CARI_PROVIDER, or claude.
 
@@ -38,6 +40,16 @@ SCENARIOS
 8. "Node is not installed" or "Node 24 or newer is required"
    Install Node 24 or newer, then run the script again.
 
+SHUTDOWN
+
+  scripts/cari_stop.sh
+    Stops the Node app using its PID file. Also stops llama-server when
+    cari_start.sh started it (llama.pid is present).
+
+  scripts/cari_stop.sh --all
+    Same, then frees CARI_PORT and the local model port if something is
+    still listening (for leftover processes without PID files).
+
 VARIABLES
 
   CARI_PROVIDER      claude or local (default claude)
@@ -48,3 +60,4 @@ VARIABLES
   CARI_LLAMA_WAIT    seconds to wait for the model (default 180)
   CARI_PORT          web page port (default 4317)
   CARI_DB            database file (default DATA/store/cari_meddic.db)
+  CARI_PID_DIR       PID files for start/stop (default ${TMPDIR:-/tmp}/cari)
