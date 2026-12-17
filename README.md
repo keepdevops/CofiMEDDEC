@@ -14,7 +14,7 @@ git clone https://github.com/keepdevops/MEDDEC.git
 cd MEDDEC
 ```
 
-One command installs what is missing and starts the site: `scripts/cari_start.sh` (Claude) or `scripts/cari_start.sh local` (also starts the model server). `scripts/cari_start.sh --help` walks through each setup and startup error. Or by hand:
+One command installs what is missing and starts the site: `scripts/cari_start.sh` (Claude) or `scripts/cari_start.sh local` (also starts the model server). Ctrl-C stops a foreground start; from another terminal use `scripts/cari_stop.sh` to shut down and clear PID files (`--all` also frees the app and model ports). `scripts/cari_start.sh --help` walks through each setup and startup error. Or by hand:
 
 ```bash
 npm install
@@ -59,6 +59,7 @@ Pick one when you add a deal. It cannot be changed later, and deals saved before
 | `CARI_LOCAL_URL` | `http://127.0.0.1:8080` |
 | `CARI_PORT` | `4317` |
 | `CARI_DB` | `DATA/store/cari_meddic.db` |
+| `CARI_PID_DIR` | `${TMPDIR:-/tmp}/cari` (PID files for `cari_start` / `cari_stop`) |
 
 ## Scoring
 

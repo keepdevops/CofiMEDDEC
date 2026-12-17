@@ -22,6 +22,8 @@ for arg in "$@"; do
 done
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || fail "Cannot find the project folder"
+# shellcheck source=cari_pids.sh
+source "$(dirname "${BASH_SOURCE[0]}")/cari_pids.sh"
 
 export CARI_PROVIDER="${1:-${CARI_PROVIDER:-claude}}"
 CARI_LOCAL_URL="${CARI_LOCAL_URL:-http://127.0.0.1:8080}"
@@ -32,6 +34,7 @@ CARI_LLAMA_LOG="${TMPDIR:-/tmp}/cari_llama.log"
 llama_pid=""
 app_pid=""
 interrupted=0
+wrote_llama_pid=0
 
 cleanup() {
   local pid tries
@@ -47,6 +50,11 @@ cleanup() {
       wait "$pid" || info "Process $pid stopped"
     fi
   done
+  rm -f "$(cari_app_pid_file)"
+  if ((wrote_llama_pid)); then
+    rm -f "$(cari_llama_pid_file)"
+  fi
+  cari_cleanup_pid_dir
 }
 trap cleanup EXIT
 trap 'interrupted=1; exit 130' INT
@@ -73,6 +81,8 @@ start_llama() {
   info "Loading the model. Log: $CARI_LLAMA_LOG"
   "$CARI_LLAMA_BIN" -m "$CARI_LLAMA_MODEL" --host "$host" --port "$port" -c 8192 >"$CARI_LLAMA_LOG" 2>&1 &
   llama_pid=$!
+  cari_write_pid "$(cari_llama_pid_file)" "$llama_pid" || fail "Cannot write llama PID file"
+  wrote_llama_pid=1
 
   local waited=0
   until llama_ready 2>/dev/null; do
@@ -111,6 +121,8 @@ esac
 # Run in the background and wait, so a stop signal is handled right away.
 node COMPUTE/cari_server.ts &
 app_pid=$!
+cari_write_pid "$(cari_app_pid_file)" "$app_pid" || fail "Cannot write app PID file"
+info "App PID $app_pid (stop with scripts/cari_stop.sh)"
 status=0
 wait "$app_pid" || status=$?
 ((status == 0)) || echo "[cari] The server exited with status $status" >&2
