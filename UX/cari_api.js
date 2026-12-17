@@ -18,5 +18,10 @@ export const api = {
   create: (name, framework) => request('/api/deals', { name, framework }),
   open: id => request(`/api/deals/${id}`),
   answer: (id, body) => request(`/api/deals/${id}/answers`, body),
-  reask: (id, criterionId) => request(`/api/deals/${id}/reask`, { criterionId })
+  reask: (id, criterionId) => request(`/api/deals/${id}/reask`, { criterionId }),
+  coldScenarios: () => request('/api/coldcall/scenarios'),
+  coldStart: body => request('/api/coldcall/start', body),
+  coldReply: (sessionId, line) => request('/api/coldcall/reply', { sessionId, line }),
+  coldEnd: sessionId => request('/api/coldcall/end', { sessionId }),
+  coldSaveDeal: body => request('/api/coldcall/save-deal', body)
 }

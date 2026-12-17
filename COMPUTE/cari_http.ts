@@ -21,7 +21,8 @@ const FILES: Record<string, [string, string]> = {
   '/cari_close.js': ['cari_close.js', 'text/javascript'],
   '/cari_scorecard.js': ['cari_scorecard.js', 'text/javascript'],
   '/cari_help.js': ['cari_help.js', 'text/javascript'],
-  '/cari_evidence.js': ['cari_evidence.js', 'text/javascript']
+  '/cari_evidence.js': ['cari_evidence.js', 'text/javascript'],
+  '/cari_coldcall.js': ['cari_coldcall.js', 'text/javascript']
 }
 
 export function send(res: ServerResponse, status: number, data: unknown) {

@@ -20,6 +20,9 @@ const provider: Provider = {
       followUp: 'In what unit?',
       customerQuestions: ['Which number moves?']
     }
+  },
+  async complete() {
+    throw new Error('complete not used in deal tests')
   }
 }
 

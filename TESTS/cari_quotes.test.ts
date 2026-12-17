@@ -10,7 +10,11 @@ import type { Provider, TurnResult } from '../COMPUTE/cari_schema.ts'
 // Each stored quote must be the words that earned the stored level.
 test('a stored quote survives later answers and matches its grade', async t => {
   let grades: TurnResult['grades'] = []
-  const provider: Provider = { name: 'local', grade: async () => ({ grades, followUp: null, customerQuestions: [] }) }
+  const provider: Provider = {
+    name: 'local',
+    grade: async () => ({ grades, followUp: null, customerQuestions: [] }),
+    complete: async () => ''
+  }
   const db = openDb(':memory:')
   const server = createServer(createHandler(createDeals(db), provider))
   server.listen(0, '127.0.0.1')
@@ -60,7 +64,8 @@ test('the deal view lists each graded criterion with its quote, in rubric order'
         : [{ id: 'buyer.named', level: 2, quote: 'Will Chen signs' }],
       followUp: null,
       customerQuestions: []
-    })
+    }),
+    complete: async () => ''
   }
   const server = createServer(createHandler(createDeals(openDb(':memory:')), provider))
   server.listen(0, '127.0.0.1')
