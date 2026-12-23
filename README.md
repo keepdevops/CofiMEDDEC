@@ -5,7 +5,7 @@ A local website where an AI agent interviews you about a deal, scores it with th
 ## Requirements
 
 - Node 24 or newer
-- One of: an Anthropic API key, or [llama.cpp](https://github.com/ggml-org/llama.cpp) with a GGUF model
+- One of: an Anthropic API key, a Grok API key, or [llama.cpp](https://github.com/ggml-org/llama.cpp) with a GGUF model
 
 ## Run
 
@@ -14,7 +14,7 @@ git clone https://github.com/keepdevops/MEDDEC.git
 cd MEDDEC
 ```
 
-One command installs what is missing and starts the site: `scripts/cari_start.sh` (Claude) or `scripts/cari_start.sh local` (also starts the model server). Ctrl-C stops a foreground start; from another terminal use `scripts/cari_stop.sh` to shut down and clear PID files (`--all` also frees the app and model ports). `scripts/cari_start.sh --help` walks through each setup and startup error. Or by hand:
+One command installs what is missing and starts the site: `scripts/cari_start.sh` (Claude), `scripts/cari_start.sh grok`, or `scripts/cari_start.sh local` (also starts the model server). Ctrl-C stops a foreground start; from another terminal use `scripts/cari_stop.sh` to shut down and clear PID files (`--all` also frees the app and model ports). `scripts/cari_start.sh --help` walks through each setup and startup error. Or by hand:
 
 ```bash
 npm install
@@ -25,6 +25,13 @@ With Claude (answers are sent to Anthropic):
 ```bash
 export ANTHROPIC_API_KEY=your-key
 npm start
+```
+
+With Grok (answers are sent to Grok):
+
+```bash
+export XAI_API_KEY=your-key
+CARI_PROVIDER=grok npm start
 ```
 
 With a local model (answers stay on this Mac), in two terminals:
@@ -54,8 +61,10 @@ Pick one when you add a deal. It cannot be changed later, and deals saved before
 
 | Variable | Default |
 |---|---|
-| `CARI_PROVIDER` | `claude` (or `local`) |
+| `CARI_PROVIDER` | `claude` (or `grok`, or `local`) |
 | `CARI_CLAUDE_MODEL` | `claude-opus-5-5` (`claude-haiku-5-5` costs far less) |
+| `CARI_GROK_MODEL` | `grok-4.7` |
+| `CARI_GROK_URL` | `https://api.grok.com/v1` |
 | `CARI_LOCAL_URL` | `http://127.0.0.1:8080` |
 | `CARI_PORT` | `4317` |
 | `CARI_DB` | `DATA/store/cari_meddic.db` |
@@ -77,7 +86,7 @@ Edit questions in `COMPUTE/cari_rubric.ts` and fixes in `COMPUTE/cari_playbook.t
 
 In the header, switch **Mode** to **Cold call practice**. Pick a scenario, whom to call (front desk, user/champion, evaluator, or economic buyer), and a mood (busy/skeptical by default, friendly, or hostile). Start the call, type each line you would say, and End call when you are done — the prospect may also hang up. After the call you get a score out of 10, what went well, specific fixes with better lines, people reached mapped to MEDDIC roles, and MEDDIC notes. **Save into coach** creates a MEDDICC deal pre-filled from those notes; **Retry same scenario** redials with the same cast and mood.
 
-Scenarios live in `COMPUTE/coldcall/cari_cold_scenarios.ts` (add a cast of characters and shared facts there). The first full scenario is Swoogo calling Northstar Media Events; the others are lighter stubs. Prompts stay short for local phi-4 on llama-server (`CARI_PROVIDER=local`).
+Scenarios live in `COMPUTE/coldcall/cari_cold_scenarios.ts` (add a cast of characters and shared facts there). The first full scenario is Swoogo calling Northstar Media Events; the others are lighter stubs. Prompts stay short for local phi-4 on llama-server (`CARI_PROVIDER=local`). Claude and Grok use the same prompts.
 
 ## Help
 

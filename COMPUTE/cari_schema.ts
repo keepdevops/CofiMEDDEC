@@ -31,7 +31,7 @@ export type CompleteOptions = {
 }
 
 export type Provider = {
-  name: 'claude' | 'local'
+  name: 'claude' | 'grok' | 'local'
   grade: (input: TurnInput) => Promise<TurnResult>
   complete: (options: CompleteOptions) => Promise<string>
 }
@@ -56,9 +56,11 @@ export const ReaskSchema = z.object({ criterionId })
 export const DealIdSchema = z.coerce.number().int().positive()
 
 export const ConfigSchema = z.object({
-  CARI_PROVIDER: z.enum(['claude', 'local']).default('claude'),
+  CARI_PROVIDER: z.enum(['claude', 'grok', 'local']).default('claude'),
   CARI_PORT: z.coerce.number().int().min(1).max(65535).default(4317),
   CARI_DB: z.string().min(1).default('DATA/store/cari_meddic.db'),
   CARI_CLAUDE_MODEL: z.string().min(1).default('claude-opus-5-5'),
+  CARI_GROK_MODEL: z.string().min(1).default('grok-4.7'),
+  CARI_GROK_URL: z.url().default('https://api.grok.com/v1'),
   CARI_LOCAL_URL: z.url().default('http://127.0.0.1:8080')
 })

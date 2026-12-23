@@ -275,7 +275,11 @@ export function createColdCall(provider: Provider) {
           throw new HttpError(
             502,
             `The ${provider.name} model call failed: ${String((error as Error).message).replace(/\.$/, '')}. ${
-              provider.name === 'local' ? 'Check that llama-server is running' : 'Check ANTHROPIC_API_KEY'
+              provider.name === 'local'
+                ? 'Check that llama-server is running'
+                : provider.name === 'grok'
+                  ? 'Check XAI_API_KEY'
+                  : 'Check ANTHROPIC_API_KEY'
             }`
           )
         }

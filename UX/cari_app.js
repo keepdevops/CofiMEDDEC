@@ -36,7 +36,11 @@ async function run(pending, work, done = '') {
 
 function showProvider(name) {
   byId('cari-provider').textContent =
-    name === 'claude' ? 'AI: Claude (answers are sent to Anthropic)' : 'AI: local model'
+    name === 'claude'
+      ? 'AI: Claude (answers are sent to Anthropic)'
+      : name === 'grok'
+        ? 'AI: Grok (answers are sent to Grok)'
+        : 'AI: local model'
 }
 
 function show(view) {

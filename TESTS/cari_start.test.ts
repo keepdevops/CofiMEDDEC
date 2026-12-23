@@ -13,7 +13,7 @@ test('help prints and exits 0 in any position', () => {
   for (const args of [['-h'], ['--help'], ['help'], ['local', '--help']]) {
     const out = run(...args)
     assert.equal(out.status, 0)
-    assert.match(out.stdout, /Usage: scripts\/cari_start\.sh \[claude\|local\]/)
+    assert.match(out.stdout, /Usage: scripts\/cari_start\.sh \[claude\|grok\|local\]/)
     assert.equal(out.stderr, '')
   }
 })
@@ -30,6 +30,7 @@ test('quoted messages match the script', () => {
   const source = readFileSync(script, 'utf8')
   for (const message of [
     'Set ANTHROPIC_API_KEY, or run: scripts/cari_start.sh local',
+    'Set XAI_API_KEY, or run: scripts/cari_start.sh local',
     'Using the model server already running at',
     'llama-server not found at',
     'Model not found at',

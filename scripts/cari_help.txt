@@ -1,4 +1,4 @@
-Usage: scripts/cari_start.sh [claude|local]
+Usage: scripts/cari_start.sh [claude|grok|local]
        scripts/cari_start.sh --help
        scripts/cari_stop.sh [--llama|--all]
 
@@ -13,31 +13,38 @@ SCENARIOS
      export ANTHROPIC_API_KEY=your-key
      scripts/cari_start.sh
 
-2. Keep answers on this Mac with a local model
+2. Use Grok (answers are sent to Grok)
+     export XAI_API_KEY=your-key
+     scripts/cari_start.sh grok
+
+3. Keep answers on this Mac with a local model
      scripts/cari_start.sh local
    The model server is started for you and stopped when you quit.
 
-3. A local model server is already running
+4. A local model server is already running
      scripts/cari_start.sh local
    It prints "Using the model server already running at <url>" and leaves
    that server running when you quit.
 
-4. "Set ANTHROPIC_API_KEY, or run: scripts/cari_start.sh local"
-   Export the key, or use the local model (scenario 2).
+5. "Set ANTHROPIC_API_KEY, or run: scripts/cari_start.sh local"
+   Export the key, or use the local model (scenario 3).
 
-5. "llama-server not found at <path>"  or  "Model not found at <path>"
+6. "Set XAI_API_KEY, or run: scripts/cari_start.sh local"
+   Export the key, or use the local model (scenario 3).
+
+7. "llama-server not found at <path>"  or  "Model not found at <path>"
      CARI_LLAMA_BIN=/path/to/llama-server \
      CARI_LLAMA_MODEL=/path/to/model.gguf scripts/cari_start.sh local
 
-6. "No model server at <url>, and only a local one can be started here"
+8. "No model server at <url>, and only a local one can be started here"
    CARI_LOCAL_URL points at another machine. Start the server there, or unset
    the variable to start one on this Mac.
 
-7. "Model server did not become ready after <n>s"
+9. "Model server did not become ready after <n>s"
    Read the log lines printed above the message. For a slow load, wait longer:
      CARI_LLAMA_WAIT=600 scripts/cari_start.sh local
 
-8. "Node is not installed" or "Node 24 or newer is required"
+10. "Node is not installed" or "Node 24 or newer is required"
    Install Node 24 or newer, then run the script again.
 
 SHUTDOWN
@@ -52,8 +59,10 @@ SHUTDOWN
 
 VARIABLES
 
-  CARI_PROVIDER      claude or local (default claude)
+  CARI_PROVIDER      claude, grok or local (default claude)
   CARI_CLAUDE_MODEL  Claude model name
+  CARI_GROK_MODEL    Grok model name (default grok-4.7)
+  CARI_GROK_URL      Grok API (default https://api.grok.com/v1)
   CARI_LOCAL_URL     model server (default http://127.0.0.1:8080)
   CARI_LLAMA_BIN     path to llama-server
   CARI_LLAMA_MODEL   path to the model file
