@@ -39,6 +39,8 @@ CARI_PROVIDER=local npm start
 
 Then open http://127.0.0.1:4317.
 
+On a question, **Speak** turns the microphone into text in the answer box. Click **Stop**, edit anything that was misheard, then submit. Chrome and Edge can do this. The browser speech service receives the audio, even when grading uses a local model.
+
 ## Frameworks
 
 Pick one when you add a deal. It cannot be changed later, and deals saved before this choice existed are MEDDICC. The score, gaps and interview follow the deal's framework. Each framework besides MEDDICC is one file in `COMPUTE/frameworks/`, holding its questions, gap advice and scripts.

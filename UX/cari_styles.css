@@ -11,6 +11,7 @@ label { display: flex; flex-direction: column; gap: var(--cari-space-1); }
 textarea { width: 100%; resize: vertical; }
 button { cursor: pointer; }
 button.primary { background: var(--cari-accent); border-color: var(--cari-accent); color: var(--cari-on-accent); }
+button.listening { border-color: var(--cari-red); color: var(--cari-red); }
 button:disabled { opacity: 0.5; cursor: progress; }
 .muted { color: var(--cari-muted); margin: 0; }
 .grid { display: grid; grid-template-columns: var(--cari-side) 1fr; gap: var(--cari-space-3); align-items: start; }

@@ -7,6 +7,7 @@ import { renderClose } from './cari_close.js'
 import { initHelp } from './cari_help.js'
 import { renderEvidence } from './cari_evidence.js'
 import { initColdCall } from './cari_coldcall.js'
+import { initDictate } from './cari_dictate.js'
 
 const byId = id => document.getElementById(id)
 let current = null
@@ -16,7 +17,10 @@ function setStatus(message, failed = false) {
   byId('cari-status').classList.toggle('error', failed)
 }
 
+const dictate = initDictate(setStatus)
+
 function setBusy(busy) {
+  if (busy) dictate.stop()
   for (const control of document.querySelectorAll('button, select, input, textarea')) control.disabled = busy
 }
 
@@ -45,6 +49,7 @@ function show(view) {
   byId('cari-deal').hidden = false
   showProvider(view.provider)
   renderScorecard(byId('cari-scorecard'), view.score)
+  dictate.stop()
   renderQuestion(view.next, view.score.elements)
   renderGaps(byId('cari-gaps'), view.gaps, reask)
   renderEvidence(byId('cari-evidence'), view.evidence)
@@ -108,10 +113,14 @@ function submit(body, pending) {
 
 byId('cari-answer-form').addEventListener('submit', event => {
   event.preventDefault()
+  dictate.stop()
   submit({ answer: byId('cari-answer').value }, 'Grading your answer…')
 })
 
-byId('cari-skip').addEventListener('click', () => submit({ skip: true }, 'Skipping…'))
+byId('cari-skip').addEventListener('click', () => {
+  dictate.stop()
+  submit({ skip: true }, 'Skipping…')
+})
 
 byId('cari-new').addEventListener('submit', event => {
   event.preventDefault()
