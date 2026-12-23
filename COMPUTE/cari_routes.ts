@@ -29,8 +29,10 @@ export function createHandler(deals: Deals, provider: Provider, now = () => new 
     logger.error('Model call failed', error)
     const hint =
       provider.name === 'claude'
-        ? 'Check ANTHROPIC_API_KEY, or restart with CARI_PROVIDER=local'
-        : 'Check that llama-server is running'
+        ? 'Check ANTHROPIC_API_KEY, or restart with CARI_PROVIDER=grok or local'
+        : provider.name === 'grok'
+          ? 'Check XAI_API_KEY, or restart with CARI_PROVIDER=local'
+          : 'Check that llama-server is running'
     throw new HttpError(502, `The ${provider.name} model call failed: ${error.message.replace(/\.$/, '')}. ${hint}`)
   }
   const findDeal = (raw: string) => {

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the MEDDICC deal coach. Usage: scripts/cari_start.sh [claude|local]
+# Start the MEDDICC deal coach. Usage: scripts/cari_start.sh [claude|grok|local]
 set -euo pipefail
 
 info() { echo "[cari] $*"; }
@@ -110,12 +110,16 @@ case "$CARI_PROVIDER" in
     [[ -n "${ANTHROPIC_API_KEY:-}" ]] ||
       fail "Set ANTHROPIC_API_KEY, or run: scripts/cari_start.sh local"
     ;;
+  grok)
+    [[ -n "${XAI_API_KEY:-}${GROK_API_KEY:-}" ]] ||
+      fail "Set XAI_API_KEY, or run: scripts/cari_start.sh local"
+    ;;
   local)
     command -v curl >/dev/null || fail "curl is not installed"
     export CARI_LOCAL_URL
     start_llama
     ;;
-  *) fail "Unknown provider '$CARI_PROVIDER' (use claude or local)" ;;
+  *) fail "Unknown provider '$CARI_PROVIDER' (use claude, grok or local)" ;;
 esac
 
 # Run in the background and wait, so a stop signal is handled right away.
