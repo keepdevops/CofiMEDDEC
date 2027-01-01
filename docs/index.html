@@ -216,39 +216,32 @@
         <p class="section-lead">One command installs what is missing and starts the site. Or install and start by hand.</p>
         <div class="start-grid">
           <div class="panel">
-            <h3>Install and start</h3>
-            <pre><code>curl -fsSL https://raw.githubusercontent.com/keepdevops/CofiMEDDEC/main/install.sh | bash
-cd cofimeddec
-scripts/cari_start.sh          # Claude (needs ANTHROPIC_API_KEY)
-scripts/cari_start.sh local    # also starts the model server</code></pre>
-            <p class="fine"><code>scripts/cari_start.sh</code> (Claude) requires <code>ANTHROPIC_API_KEY</code>. Ctrl-C stops a foreground start. From another terminal, <code>scripts/cari_stop.sh</code> shuts down and clears PID files (<code>--all</code> also frees the app and model ports). <code>scripts/cari_start.sh --help</code> walks through setup and startup errors. Full steps: <a href="https://github.com/keepdevops/CofiMEDDEC/blob/main/INSTALL.md">INSTALL.md</a>.</p>
-            <h3>Or by hand with Claude</h3>
-            <pre><code>cd cofimeddec
-export ANTHROPIC_API_KEY=your-key
-npm start</code></pre>
-            <h3>Or with a local model (macOS)</h3>
-            <pre><code>~/llama.cpp/build/bin/llama-server \
-  -m ~/agent-smith/models/phi-4-Q5_K_M.gguf \
-  --host 127.0.0.1 --port 8080 -c 8192
-
-CARI_PROVIDER=local npm start</code></pre>
-            <p class="fine">Those paths are the README examples on a Mac. <code>scripts/cari_start.sh local</code> uses the same defaults, and <code>CARI_LLAMA_BIN</code> / <code>CARI_LLAMA_MODEL</code> override them. Then open <a href="http://127.0.0.1:4317">http://127.0.0.1:4317</a>.</p>
+            <h3>One-command install</h3>
+            <pre><code>curl -fsSL https://keepdevops.github.io/CofiMEDDEC/install.sh | bash</code></pre>
+            <p class="fine">Installs Node 24+ and <code>llama-server</code> when missing, downloads the app release and default local GGUF (about 10.6 GB unless <code>--no-models</code>), writes local-provider config, starts the app, and prints the URL. Use <code>--yes</code> to skip prompts. Full flags: <a href="https://github.com/keepdevops/CofiMEDDEC/blob/main/INSTALL.md">INSTALL.md</a>.</p>
+            <h3>Manage</h3>
+            <pre><code>cofimeddec start
+cofimeddec stop
+cofimeddec status</code></pre>
+            <h3>Skip the large model download</h3>
+            <pre><code>curl -fsSL https://keepdevops.github.io/CofiMEDDEC/install.sh | bash -s -- --yes --no-models</code></pre>
+            <p class="fine">Then open <a href="http://127.0.0.1:4317">http://127.0.0.1:4317</a>. Re-run without <code>--no-models</code> later to fetch <code>phi-4-Q5_K_M.gguf</code>.</p>
           </div>
           <div class="panel" id="requirements" aria-labelledby="requirements-title">
             <h3 id="requirements-title">Requirements</h3>
             <ul class="req-list">
-              <li>macOS or Linux</li>
-              <li>Node 24 or newer</li>
-              <li>One of: an Anthropic API key, an xAI (Grok) API key, or <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> with a GGUF model</li>
+              <li>macOS (arm64 or x86_64) or Linux (x86_64 or arm64)</li>
+              <li>Installer brings Node 24+ and <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> <code>llama-server</code> when missing</li>
+              <li>Default local model is <code>phi-4-Q5_K_M.gguf</code> (~10.6 GB) unless you pass <code>--no-models</code></li>
             </ul>
             <h3>Useful checks</h3>
-            <pre><code>curl -fsS http://127.0.0.1:4317/api/health
-scripts/cari_start.sh --help</code></pre>
+            <pre><code>cofimeddec status
+curl -fsS http://127.0.0.1:4317/api/health</code></pre>
             <h3>Providers</h3>
             <ul class="req-list">
-              <li><code>CARI_PROVIDER</code> defaults to <code>claude</code> (also <code>grok</code> or <code>local</code>)</li>
-              <li>When the primary is Claude or Grok and it fails, the server can fall back across credentialed providers</li>
-              <li>With <code>CARI_PROVIDER=local</code>, answers stay on this Mac by default (per the README); set <code>CARI_FALLBACK_PROVIDERS</code> to a list such as <code>grok</code> if you want cloud fallbacks from local</li>
+              <li>The one-command installer sets <code>CARI_PROVIDER=local</code> in <code>~/.cofimeddec/config.env</code></li>
+              <li>You can switch to <code>claude</code> or <code>grok</code> in that config when you have API keys</li>
+              <li>With local mode, answers stay on this machine; set <code>CARI_FALLBACK_PROVIDERS</code> if you want cloud fallbacks</li>
             </ul>
             <p class="fine">Install details are in <a href="https://github.com/keepdevops/CofiMEDDEC/blob/main/INSTALL.md">INSTALL.md</a>. Product overview: <a href="https://github.com/keepdevops/CofiMEDDEC/blob/main/README.md">README</a>.</p>
           </div>

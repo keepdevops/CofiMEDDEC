@@ -1,165 +1,98 @@
 # Installing CofiMEDDEC
 
-End-user install for a fresh machine. Supported platforms come from the app start scripts and README (`scripts/cari_start.sh`, `scripts/cari_pids.sh`, macOS local-model examples):
+One-command install for a fresh machine.
 
-| OS | Arch | Release asset |
+| OS | Arch | How prereqs are installed |
 |---|---|---|
-| macOS | Apple Silicon or Intel (Node runs either) | `cofimeddec-dist-*.tar.gz` |
-| Linux | `x86_64` or `arm64` | `cofimeddec-dist-*.tar.gz` |
+| macOS | `arm64`, `x86_64` | Homebrew (`node`, `llama.cpp`), installing Homebrew if missing (with confirmation) |
+| Linux | `x86_64`, `arm64` | Official Node.js 24 tarball into the install prefix (NodeSource + sudo if that fails); `llama-server` from [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) release assets |
 
-Windows is not supported. The installer refuses unsupported kernels.
+Windows is not supported.
 
-Releases are published on this repository:
-https://github.com/keepdevops/CofiMEDDEC/releases
+Default install root: `~/.cofimeddec` (override with `--dir` or `COFIMEDDEC_HOME`).
 
-The tarball is a Node.js app package (TypeScript sources run with Node 24+). The same asset is used on macOS and Linux.
+Releases: https://github.com/keepdevops/CofiMEDDEC/releases
 
 ---
 
-## Prerequisites
-
-| Tool | Version | Why |
-|---|---|---|
-| Node.js | ≥ 24 | App server (`package.json` `engines`) |
-| npm | ships with Node | Installs runtime dependencies from the release |
-| curl, tar | any recent | Used by `install.sh` |
-| llama.cpp `llama-server` + GGUF | optional | Only for `CARI_PROVIDER=local` |
-
-Verify:
+## One-liner
 
 ```bash
-node -v        # v24+
-npm -v
-```
-
-For a local model on a Mac (answers stay on the machine), also have:
-
-```bash
-# Defaults used by scripts/cari_start.sh local
-# Override with CARI_LLAMA_BIN / CARI_LLAMA_MODEL if your paths differ
-ls ~/llama.cpp/build/bin/llama-server
-ls ~/agent-smith/models/phi-4-Q5_K_M.gguf
-```
-
----
-
-## Path 1: One-line installer (recommended)
-
-From a supported Mac or Linux host:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/keepdevops/CofiMEDDEC/main/install.sh | bash
+curl -fsSL https://keepdevops.github.io/CofiMEDDEC/install.sh | bash
 ```
 
 What it does:
 
-1. Confirms the OS is macOS (`Darwin`) or Linux
-2. Finds the newest GitHub Release asset matching `cofimeddec-dist-*.tar.gz` on `keepdevops/CofiMEDDEC`
-3. Downloads and extracts it into `./cofimeddec` (or a directory you choose)
-4. Runs `npm install --omit=dev` inside that directory
+1. Detects macOS/Linux and CPU arch
+2. Installs Node.js 24+ when missing (asks once before any sudo; `--yes` skips prompts)
+3. Installs `llama-server` when missing (Homebrew on macOS, ggml-org prebuilt on Linux)
+4. Downloads the default GGUF for local mode (`phi-4-Q5_K_M.gguf`, about 10.6 GB) unless `--no-models`
+5. Downloads the latest `cofimeddec-dist-*.tar.gz` app release (keeps `DATA/store` on upgrade)
+6. Runs `npm install --omit=dev`
+7. Writes `~/.cofimeddec/config.env` with `CARI_PROVIDER=local`, `CARI_LLAMA_BIN`, and `CARI_LLAMA_MODEL`
+8. Installs the `cofimeddec` launcher to `~/.local/bin`
+9. Starts the app, health-checks `http://127.0.0.1:4317/api/health`, prints the URL
 
-Useful flags (clone this repo first, or download `install.sh`):
-
-```bash
-./install.sh                     # latest release into ./cofimeddec
-./install.sh --dir ~/apps        # extract under ~/apps/cofimeddec
-./install.sh --tag v1.0.0        # pin a release tag
-./install.sh --download-only     # fetch and extract, skip npm install
-```
-
-Then start:
+Useful flags:
 
 ```bash
-cd cofimeddec                    # or: cd "$INSTALL_DIR/cofimeddec"
-
-# Claude (answers go to Anthropic)
-export ANTHROPIC_API_KEY=your-key
-scripts/cari_start.sh
-
-# Or keep answers on this Mac with a local model
-scripts/cari_start.sh local
+bash install.sh --yes                 # no prompts (CI)
+bash install.sh --no-models           # skip the ~10.6 GB GGUF
+bash install.sh --dir ~/apps/cari     # custom install root
+bash install.sh --tag v1.0.0          # pin an app release
+bash install.sh --skip-start          # install only
+bash install.sh --uninstall           # remove app/vendor/launcher; keep models + DB
+bash install.sh --uninstall --purge   # delete the whole install root
+bash install.sh --version
 ```
 
-Open http://127.0.0.1:4317.
-
-Stop with Ctrl-C in that terminal, or from another terminal run `scripts/cari_stop.sh` (`--all` also frees the app and model ports). `scripts/cari_start.sh --help` walks through setup and startup errors.
-
----
-
-## Path 2: Manual release download
-
-### macOS
-
-1. Open https://github.com/keepdevops/CofiMEDDEC/releases
-2. Download `cofimeddec-dist-<version>.tar.gz`
-3. Extract and install dependencies:
+Non-interactive example:
 
 ```bash
-tar -xzf cofimeddec-dist-*.tar.gz
-cd cofimeddec
-npm install --omit=dev
+curl -fsSL https://keepdevops.github.io/CofiMEDDEC/install.sh | bash -s -- --yes --no-models
 ```
-
-4. Start with Claude:
-
-```bash
-export ANTHROPIC_API_KEY=your-key
-scripts/cari_start.sh
-```
-
-5. Or start with a local model (README defaults on a Mac):
-
-```bash
-scripts/cari_start.sh local
-```
-
-`scripts/cari_start.sh local` starts `llama-server` when needed, using:
-
-| Variable | Default |
-|---|---|
-| `CARI_LLAMA_BIN` | `$HOME/llama.cpp/build/bin/llama-server` |
-| `CARI_LLAMA_MODEL` | `$HOME/agent-smith/models/phi-4-Q5_K_M.gguf` |
-| `CARI_LOCAL_URL` | `http://127.0.0.1:8080` |
-
-Override those if your llama.cpp build or GGUF path differs:
-
-```bash
-CARI_LLAMA_BIN=/path/to/llama-server \
-CARI_LLAMA_MODEL=/path/to/model.gguf \
-scripts/cari_start.sh local
-```
-
-### Linux
-
-Same release asset and steps as macOS. Install Node 24+, extract the tarball, run `npm install --omit=dev`, then `scripts/cari_start.sh` or `scripts/cari_start.sh local`.
-
-For a local model on Linux, point `CARI_LLAMA_BIN` and `CARI_LLAMA_MODEL` at your `llama-server` binary and GGUF file. The macOS home-path defaults in the README are examples for the owner's Mac; they are not Linux paths.
 
 ---
 
 ## After install
 
-| Goal | Command |
+| Command | Purpose |
 |---|---|
-| Claude provider | `export ANTHROPIC_API_KEY=...` then `scripts/cari_start.sh` |
-| Grok provider | `export XAI_API_KEY=...` (or `CARI_GROK_API_KEY`) then `scripts/cari_start.sh grok` |
-| Local model | `scripts/cari_start.sh local` |
-| Stop | `scripts/cari_stop.sh` or Ctrl-C |
-| Help | `scripts/cari_start.sh --help` |
+| `cofimeddec start` | Start the deal coach (local provider) |
+| `cofimeddec stop` | Stop app and model server |
+| `cofimeddec status` | Hit `/api/health` |
+| `cofimeddec env` | Show `config.env` |
 
-Optional environment variables (defaults from the app README):
+Open http://127.0.0.1:4317.
 
-| Variable | Default |
-|---|---|
-| `CARI_PROVIDER` | `claude` (or `grok`, `local`) |
-| `CARI_PORT` | `4317` |
-| `CARI_DB` | `DATA/store/cari_meddic.db` |
-| `CARI_FALLBACK_PROVIDERS` | empty = auto across credentialed providers when primary is Claude/Grok (`local` stays local-only) |
+Config file: `~/.cofimeddec/config.env` (or `$COFIMEDDEC_HOME/config.env`).
 
-Google Gmail / Calendar / Drive features need `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, with redirect URI `http://127.0.0.1:4317/api/google/callback`.
+Default model path: `~/.cofimeddec/models/phi-4-Q5_K_M.gguf`.
+
+To use a different GGUF without reinstalling, set `CARI_LLAMA_MODEL` in `config.env`, or re-run the installer with:
+
+```bash
+COFIMEDDEC_MODEL_URL='https://...' COFIMEDDEC_MODEL_NAME='my.gguf' bash install.sh --yes
+```
 
 ---
 
-## Releases
+## Manual release download
 
-Install packages are attached to GitHub Releases on this repository. Source code is not published in this repository tree.
+If you prefer not to use the installer:
+
+1. Download `cofimeddec-dist-<version>.tar.gz` from Releases
+2. Extract and `npm install --omit=dev`
+3. Install Node 24+, `llama-server`, and a GGUF yourself
+4. Export `CARI_PROVIDER=local`, `CARI_LLAMA_BIN`, `CARI_LLAMA_MODEL`
+5. Run `scripts/cari_start.sh local`
+
+---
+
+## Uninstall
+
+```bash
+curl -fsSL https://keepdevops.github.io/CofiMEDDEC/install.sh | bash -s -- --uninstall --yes
+```
+
+Keeps models and SQLite data under the install root. Add `--purge` to delete everything.

@@ -12,29 +12,36 @@ This public repository holds the website, install guide, and release packages. A
 
 ## Install
 
-Step-by-step setup for each supported platform: **[INSTALL.md](INSTALL.md)**.
-
-Quick path (downloads the latest release for your machine):
+One command (macOS or Linux):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/keepdevops/CofiMEDDEC/main/install.sh | bash
+curl -fsSL https://keepdevops.github.io/CofiMEDDEC/install.sh | bash
 ```
 
-Or clone this repo and run `./install.sh` yourself.
+That installs Node 24+ and `llama-server` when missing, downloads the app release, fetches the default local GGUF (about 10.6 GB, confirm or pass `--yes`), writes local-provider config, starts the app, and prints http://127.0.0.1:4317.
+
+Skip the model download (app UI still starts):
+
+```bash
+curl -fsSL https://keepdevops.github.io/CofiMEDDEC/install.sh | bash -s -- --yes --no-models
+```
+
+Flags and platform notes: **[INSTALL.md](INSTALL.md)**.
+
+```bash
+cofimeddec start
+cofimeddec stop
+cofimeddec status
+```
 
 ## System requirements
 
-| Platform | Notes |
-|---|---|
-| macOS | Primary target. Local-model path in the docs uses macOS home paths for `llama-server` and a GGUF model. |
-| Linux | Same Node package and start scripts (`scripts/cari_pids.sh` supports macOS and Linux). |
+| Platform | Arch | Notes |
+|---|---|---|
+| macOS | `arm64`, `x86_64` | Primary target. Homebrew installs Node and `llama.cpp` when needed. |
+| Linux | `x86_64`, `arm64` | Official Node tarball (NodeSource fallback) and ggml-org `llama-server` builds. |
 
-Also needed:
-
-- Node.js 24 or newer
-- One of: an Anthropic API key, an xAI (Grok) API key, or [llama.cpp](https://github.com/ggml-org/llama.cpp) with a GGUF model
-
-Windows is not documented or supported by the start scripts in this project.
+Windows is not supported.
 
 ## License
 
