@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CofiMEDDEC | MEDDICC deal coach</title>
+  <meta name="description" content="Helps salespeople assess deals with an AI interviewer that scores qualification frameworks such as MEDDICC and suggests fixes for each gap.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://keepdevops.github.io/CofiMEDDEC/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="CofiMEDDEC">
+  <meta property="og:title" content="CofiMEDDEC">
+  <meta property="og:description" content="Helps salespeople assess deals with an AI interviewer that scores qualification frameworks such as MEDDICC and suggests fixes for each gap.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://keepdevops.github.io/CofiMEDDEC/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CofiMEDDEC">
+  <meta name="twitter:description" content="Helps salespeople assess deals with an AI interviewer that scores qualification frameworks such as MEDDICC and suggests fixes for each gap.">
+  <link rel="preload" href="fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CofiMEDDEC",
+    "alternateName": "MEDDICC deal coach",
+    "applicationCategory": "BusinessApplication",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "url": "https://keepdevops.github.io/CofiMEDDEC/",
+    "codeRepository": "https://github.com/keepdevops/CofiMEDDEC",
+    "description": "Helps salespeople assess deals with an AI interviewer that scores qualification frameworks such as MEDDICC and suggests fixes for each gap.",
+    "author": {
+      "@type": "Organization",
+      "name": "Coficube LLC"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Bret Kuhne"
+    }
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#10161c"/>
+          <path d="M8 22 V10 H12.2 C15.4 10 17.2 11.7 17.2 14.2 C17.2 16.7 15.4 18.4 12.2 18.4 H10.4 V22 Z M10.4 16.4 H12 C13.8 16.4 14.8 15.5 14.8 14.2 C14.8 12.9 13.8 12 12 12 H10.4 Z" fill="#00ccff"/>
+          <circle cx="22.5" cy="11.5" r="2.2" fill="#00ff9d"/>
+          <circle cx="22.5" cy="16.5" r="2.2" fill="#00ccff"/>
+          <circle cx="22.5" cy="21.5" r="2.2" fill="#f2c14e"/>
+        </svg>
+        <span class="brand-text">Cofi<span>MEDDEC</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#start">Quick start</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#related">Related</a>
+      </nav>
+      <a class="btn btn-small" href="https://github.com/keepdevops/CofiMEDDEC">GitHub</a>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Open source · Apache 2.0 · Local website</p>
+          <h1 id="hero-title" class="product-title">Cofi<span>MEDDEC</span></h1>
+          <p class="product-sub">MEDDICC deal coach</p>
+          <p class="lede">Helps salespeople assess deals with an AI interviewer that scores qualification frameworks such as MEDDICC and suggests fixes for each gap.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/keepdevops/CofiMEDDEC">View on GitHub</a>
+            <a class="btn btn-ghost" href="#start">Quick start</a>
+          </div>
+          <ul class="facts" aria-label="What ships in the app">
+            <li>MEDDICC, BANT, CHAMP, SPICED</li>
+            <li>Claude, Grok, or local models</li>
+            <li>Coach, CRM, research, call practice</li>
+            <li>Runs on http://127.0.0.1:4317</li>
+          </ul>
+          <p class="fine">Open source under the <a href="https://github.com/keepdevops/CofiMEDDEC/blob/main/LICENSE">Apache License 2.0</a>. Copyright 2026 Bret Kuhne, Coficube LLC.</p>
+        </div>
+
+        <figure class="stage" aria-labelledby="stage-title">
+          <div class="stage-top">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="stage-name" id="stage-title">Deal scorecard</span>
+            <span class="approx">Illustrative</span>
+          </div>
+          <div class="scorecard">
+            <div class="score-head">
+              <strong>Scoring</strong>
+              <span class="score-total">Bands and grades from the README</span>
+            </div>
+            <div class="bar-row">
+              <span>Green</span>
+              <div class="track" aria-hidden="true"><span class="fill green"></span></div>
+              <span>75+</span>
+            </div>
+            <div class="bar-row">
+              <span>Amber</span>
+              <div class="track" aria-hidden="true"><span class="fill amber"></span></div>
+              <span>40–74</span>
+            </div>
+            <div class="bar-row">
+              <span>Red</span>
+              <div class="track" aria-hidden="true"><span class="fill red"></span></div>
+              <span>&lt;40</span>
+            </div>
+            <div class="bar-row">
+              <span>Criterion</span>
+              <div class="track" aria-hidden="true"><span class="fill cyan"></span></div>
+              <span>0 / 1 / 2</span>
+            </div>
+            <p class="gap-note"><strong>Each gap:</strong> every criterion below grade 2 gets its own fix and question, following the deal’s framework. Criterion grades are 0 unknown, 1 your belief, or 2 customer evidence.</p>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <p class="kicker">Demo</p>
+        <h2 id="demo-title">See it in action.</h2>
+        <p class="section-lead">A short narrated walkthrough of CofiMEDDEC.</p>
+        <figure class="demo-figure">
+          <video controls playsinline preload="metadata" poster="assets/demo-poster.jpg" width="1280" height="720">
+            <source src="assets/demo.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+          <figcaption>The deal coach scoring a MEDDICC interview, including the stub grader path.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <p class="kicker">What it does</p>
+        <h2 id="features-title">Interview, score, and close the gaps.</h2>
+        <p class="section-lead">A local website where an AI agent interviews you about a deal, scores it with the framework you pick, and lists each gap with a fix and a question to ask the customer.</p>
+        <div class="card-grid features">
+          <article class="card">
+            <h3>AI deal interview</h3>
+            <p>Answer questions about the deal. Customer evidence scores higher than your own belief. A grade counts only when the model quotes words from your answer; if that quote is missing, the grade is dropped and an earlier grade stays in place.</p>
+          </article>
+          <article class="card">
+            <h3>Framework scorecards</h3>
+            <p>Pick MEDDICC (including Paper Process), BANT, CHAMP, or SPICED when you add a deal. The score, gaps, and interview follow that framework.</p>
+          </article>
+          <article class="card">
+            <h3>Gaps with fixes</h3>
+            <p>Every criterion below grade 2 gets its own fix and a question to ask the customer. Help includes scoring rules and a call script for every criterion.</p>
+          </article>
+          <article class="card">
+            <h3>Quote-backed grades</h3>
+            <p>A grade counts only when the model quotes words that appear in your answer. The page shows when a grade was dropped for that reason.</p>
+          </article>
+          <article class="card">
+            <h3>CRM, research, call practice</h3>
+            <p>Switch modes for a local pipeline CRM, ten-company seller research briefs and Economic Buyer / C-suite lookup, or SDR / BDR / recruiter call practice.</p>
+          </article>
+          <article class="card">
+            <h3>Funnel maths and backups</h3>
+            <p>Work out deals needed from quota, deal size, and win rate. Deals live in local SQLite with automatic backups, plus JSON export and import.</p>
+          </article>
+        </div>
+        <ul class="frameworks" aria-label="Supported frameworks">
+          <li><strong>MEDDICC</strong> · Metrics, Economic Buyer, Decision Criteria, Decision Process, Paper Process, Pain, Champion, Competition</li>
+          <li><strong>BANT</strong> · Budget, Authority, Need, Timeline</li>
+          <li><strong>CHAMP</strong> · Challenges, Authority, Money, Prioritization</li>
+          <li><strong>SPICED</strong> · Situation, Pain, Impact, Critical Event, Decision</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">Add a deal, answer, then act on the gaps.</h2>
+        <p class="section-lead">Scoring uses 0 (unknown), 1 (your belief), or 2 (customer evidence). Element score is the share of possible points; the deal score is the average. Below 40 is red, 40–74 amber, 75 and up green.</p>
+        <div class="card-grid steps">
+          <article class="card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Add a deal</h3>
+            <p>Name the deal and choose a framework. That choice cannot be changed later; older deals without a choice are MEDDICC.</p>
+          </article>
+          <article class="card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Answer the interview</h3>
+            <p>The agent asks about each criterion. Prefer customer evidence. Skip when you do not know; a follow-up can raise a grade but never lowers it.</p>
+          </article>
+          <article class="card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Close gaps and run the funnel</h3>
+            <p>Use the listed fixes and questions, open Help for scripts, track the deal in CRM, and mark it closed when paperwork is signed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <p class="kicker">Quick start</p>
+        <h2 id="start-title">Install, choose a provider, open the site.</h2>
+        <p class="section-lead">One command installs what is missing and starts the site. Or install and start by hand.</p>
+        <div class="start-grid">
+          <div class="panel">
+            <h3>Install and start</h3>
+            <pre><code>curl -fsSL https://raw.githubusercontent.com/keepdevops/CofiMEDDEC/main/install.sh | bash
+cd cofimeddec
+scripts/cari_start.sh          # Claude (needs ANTHROPIC_API_KEY)
+scripts/cari_start.sh local    # also starts the model server</code></pre>
+            <p class="fine"><code>scripts/cari_start.sh</code> (Claude) requires <code>ANTHROPIC_API_KEY</code>. Ctrl-C stops a foreground start. From another terminal, <code>scripts/cari_stop.sh</code> shuts down and clears PID files (<code>--all</code> also frees the app and model ports). <code>scripts/cari_start.sh --help</code> walks through setup and startup errors. Full steps: <a href="https://github.com/keepdevops/CofiMEDDEC/blob/main/INSTALL.md">INSTALL.md</a>.</p>
+            <h3>Or by hand with Claude</h3>
+            <pre><code>cd cofimeddec
+export ANTHROPIC_API_KEY=your-key
+npm start</code></pre>
+            <h3>Or with a local model (macOS)</h3>
+            <pre><code>~/llama.cpp/build/bin/llama-server \
+  -m ~/agent-smith/models/phi-4-Q5_K_M.gguf \
+  --host 127.0.0.1 --port 8080 -c 8192
+
+CARI_PROVIDER=local npm start</code></pre>
+            <p class="fine">Those paths are the README examples on a Mac. <code>scripts/cari_start.sh local</code> uses the same defaults, and <code>CARI_LLAMA_BIN</code> / <code>CARI_LLAMA_MODEL</code> override them. Then open <a href="http://127.0.0.1:4317">http://127.0.0.1:4317</a>.</p>
+          </div>
+          <div class="panel" id="requirements" aria-labelledby="requirements-title">
+            <h3 id="requirements-title">Requirements</h3>
+            <ul class="req-list">
+              <li>macOS or Linux</li>
+              <li>Node 24 or newer</li>
+              <li>One of: an Anthropic API key, an xAI (Grok) API key, or <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> with a GGUF model</li>
+            </ul>
+            <h3>Useful checks</h3>
+            <pre><code>curl -fsS http://127.0.0.1:4317/api/health
+scripts/cari_start.sh --help</code></pre>
+            <h3>Providers</h3>
+            <ul class="req-list">
+              <li><code>CARI_PROVIDER</code> defaults to <code>claude</code> (also <code>grok</code> or <code>local</code>)</li>
+              <li>When the primary is Claude or Grok and it fails, the server can fall back across credentialed providers</li>
+              <li>With <code>CARI_PROVIDER=local</code>, answers stay on this Mac by default (per the README); set <code>CARI_FALLBACK_PROVIDERS</code> to a list such as <code>grok</code> if you want cloud fallbacks from local</li>
+            </ul>
+            <p class="fine">Install details are in <a href="https://github.com/keepdevops/CofiMEDDEC/blob/main/INSTALL.md">INSTALL.md</a>. Product overview: <a href="https://github.com/keepdevops/CofiMEDDEC/blob/main/README.md">README</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="related" aria-labelledby="related-title">
+      <div class="wrap">
+        <p class="kicker">Coficube products</p>
+        <h2 id="related-title">Source code and the product family.</h2>
+        <p class="section-lead">CofiMEDDEC is the deal coach. Cofiswarm Desktop is the local multi-agent workbench from the same team.</p>
+        <div class="related">
+          <a class="card" href="https://github.com/keepdevops/CofiMEDDEC">
+            <h3>GitHub repository</h3>
+            <p>Website, install guide, and release packages at keepdevops/CofiMEDDEC.</p>
+          </a>
+          <a class="card" href="https://keepdevops.github.io/cofiswarm-desktop/">
+            <h3>Cofiswarm Desktop</h3>
+            <p>A private AI dev team that runs on your own machine.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="brand-text">Cofi<span>MEDDEC</span></p>
+        <p>Built by Bret Kuhne, Coficube LLC</p>
+        <p class="copyright">Copyright 2026 Bret Kuhne, Coficube LLC</p>
+      </div>
+      <ul>
+        <li><a href="https://github.com/keepdevops/CofiMEDDEC/blob/main/LICENSE">Apache License 2.0</a></li>
+        <li><a href="https://github.com/keepdevops/CofiMEDDEC">GitHub</a></li>
+        <li><a href="https://github.com/keepdevops/CofiMEDDEC/blob/main/README.md">README</a></li>
+        <li><a href="https://keepdevops.github.io/cofiswarm-desktop/">Cofiswarm Desktop</a></li>
+        <li><a href="#start">Quick start</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

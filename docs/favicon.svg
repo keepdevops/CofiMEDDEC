@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="CofiMEDDEC">
+  <rect width="32" height="32" rx="8" fill="#10161c"/>
+  <path d="M8 22 V10 H12.2 C15.4 10 17.2 11.7 17.2 14.2 C17.2 16.7 15.4 18.4 12.2 18.4 H10.4 V22 Z M10.4 16.4 H12 C13.8 16.4 14.8 15.5 14.8 14.2 C14.8 12.9 13.8 12 12 12 H10.4 Z" fill="#00ccff"/>
+  <circle cx="22.5" cy="11.5" r="2.2" fill="#00ff9d"/>
+  <circle cx="22.5" cy="16.5" r="2.2" fill="#00ccff"/>
+  <circle cx="22.5" cy="21.5" r="2.2" fill="#f2c14e"/>
+</svg>
